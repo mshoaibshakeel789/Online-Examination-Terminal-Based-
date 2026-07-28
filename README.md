@@ -1,151 +1,128 @@
-🧑‍💻 Online Examination System (C++)
+<div align="center">
 
-📌 Description:
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:214478&height=160&section=header&text=Online%20Examination%20System&fontSize=32&fontColor=ffffff&fontAlignY=45&desc=Terminal-Based%20%7C%20C%2B%2B%20%7C%20Multithreaded&descAlignY=65&descColor=58a6ff" />
 
-A terminal-based Online Examination System developed in C++ that simulates a real-time quiz/exam environment. The application allows users to take a timed multiple-choice examination with randomized questions, automatic score calculation, and result generation.
+[![Language](https://img.shields.io/badge/Language-C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](.)
+[![Threading](https://img.shields.io/badge/Multithreading-std%3A%3Athread-blue?style=for-the-badge)](.)
+[![OOP](https://img.shields.io/badge/Paradigm-OOP-4CAF50?style=for-the-badge)](.)
+[![Status](https://img.shields.io/badge/Status-Complete-3fb950?style=for-the-badge)](.)
 
-The project demonstrates the implementation of Object-Oriented Programming (OOP) concepts, multithreading, timers, data structures, and input validation in C++.
+</div>
 
-🚀 Features:
+---
 
-📝 Multiple-choice question system, 
-⏳ Real-time countdown timer using multithreading, 
-🔀 Randomized question order for each attempt, 
-✅ Automatic answer checking and score calculation, 
-📊 Final result generation (Pass/Fail), 
-🛡 Input validation for secure and stable interaction, 
-👨‍🎓 Candidate information handling (Name & Roll Number), 
-⚡ Console-based lightweight execution
+## 📌 Overview
 
-🧠 Core Concepts Used:
+A terminal-based **Online Examination System** in C++ that simulates a real-time quiz environment with randomised questions, live countdown, and automatic scoring.
 
-Object-Oriented Programming (OOP), 
-Vectors & Data Structures, 
-Multithreading (std::thread, 
-Atomic variables (std::atomic), 
-Randomization using Mersenne Twister (mt19937), 
-Time management using <ctime> and <chrono>, 
-Mutex synchronization for safe console output, 
+```
+┌─────────────────────────────────────────────────────────────┐
+│           ONLINE EXAMINATION SYSTEM v1.0                    │
+│                                                             │
+│  Candidate : Muhammad Shoaib Shakeel                        │
+│  Roll No.  : 2023F-BIT-010                                  │
+│  Time Left : [██████████████░░░░░░] 07:32 remaining         │
+│                                                             │
+│  Q3: Which concept allows function overloading in C++?      │
+│                                                             │
+│  1. Inheritance    2. Polymorphism                          │
+│  3. Encapsulation  4. Abstraction                           │
+│                                                             │
+│  Your Answer: _                                             │
+└─────────────────────────────────────────────────────────────┘
+```
 
-🛠 Tech Stack: 
+---
 
-Language: C++; 
+## ⚡ Features
 
-Libraries Used:
-iostream, 
-vector, 
-thread, 
-atomic, 
-mutex, 
-random, 
-iomanip
+| Feature | Description |
+|:--------|:------------|
+| ⏳ **Live Timer** | Countdown runs in a separate thread — doesn't block input |
+| 🔀 **Randomisation** | Questions shuffled via Mersenne Twister (`mt19937`) |
+| ✅ **Auto Scoring** | Instant score calculation + Pass/Fail verdict |
+| 🛡️ **Input Validation** | Prevents invalid answers, handles edge cases |
+| 👤 **Candidate Info** | Collects name and roll number before exam begins |
+| 📊 **Result Summary** | Score, time taken, and final verdict displayed |
 
-▶️ How to Run:
+---
 
-1️⃣ Clone the repository
+## 🧠 Core Concepts
 
-git clone https://github.com/yourusername/online-examination-system.git
-cd online-examination-system
+```cpp
+// Multithreaded countdown timer
+std::thread timerThread(countdownTimer, examDurationSeconds);
 
-2️⃣ Compile the program Using g++
+// Randomised question order every attempt
+std::shuffle(questions.begin(), questions.end(),
+             std::mt19937{std::random_device{}()});
 
-g++ main.cpp -o exam_system -pthread
+// Atomic flag for thread-safe exam state
+std::atomic<bool> examRunning{true};
+```
 
-3️⃣ Run the application
+---
 
-Windows
-exam_system.exe
-Linux / macOS
+## 🛠️ Tech Stack
+
+```
+Language  ──  C++17
+Libraries ──  <thread> · <atomic> · <mutex> · <random>
+              <chrono> · <iostream> · <vector> · <iomanip>
+Paradigm  ──  Object-Oriented Programming (OOP)
+```
+
+---
+
+## 🚀 Getting Started
+
+**1. Clone the repo**
+```bash
+git clone https://github.com/mshoaibshakeel789/Online-Examination-Terminal-Based-.git
+cd Online-Examination-Terminal-Based-
+```
+
+**2. Compile**
+```bash
+g++ main.cpp -o exam_system -pthread -std=c++17
+```
+
+**3. Run**
+```bash
+# Linux / macOS
 ./exam_system
 
-📂 Project Structure
+# Windows
+exam_system.exe
+```
 
-├── main.cpp       # Main source code
-├── README.md      # Documentation
+---
 
-🧪 System Workflow
+## 📂 Structure
 
-User enters:
-Name, 
-Roll Number. 
+```
+Online-Examination-Terminal-Based-/
+├── main.cpp        # Full source — OOP classes, timer, logic
+└── README.md       # Documentation
+```
 
-Exam begins with:
-Randomized questions, 
-Countdown timer, 
-User answers all MCQs within the time limit.
+---
 
-System displays:
-Score, 
-Time taken, 
-Pass/Fail status.
+## 🔮 Planned Improvements
 
-⚙️ Functional Highlights
+- [ ] File/database question storage
+- [ ] Admin panel for question management
+- [ ] Difficulty levels + negative marking
+- [ ] User authentication
+- [ ] Result history & analytics
+- [ ] GUI version (Qt or C# WinForms)
 
-⏳ Countdown Timer
+---
 
-The system uses a separate thread to continuously display the remaining examination time without interrupting user interaction.
+<div align="center">
 
-🔀 Question Randomization
+**Built by [Muhammad Shoaib Shakeel](https://github.com/mshoaibshakeel789)** · BS IT · SSUET Karachi
 
-Questions are shuffled using:
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:214478,100:0d1117&height=100&section=footer" />
 
-shuffle(questions.begin(), questions.end(), rng);
-
-This ensures a different exam sequence for every attempt.
-
-🛡 Input Validation
-
-The program prevents invalid option selection and ensures smooth user interaction by validating all numeric inputs.
-
-📸 Example Output
-
-Welcome to the Online Examination System
-
-Please enter your name:
-
-Please enter your roll number:
-
-The exam has started!
-
-Question 1:
-Which language is used for system programming?
-
-1. Python
-2. C++
-3. HTML
-
-Your answer:
-
-🔮 Future Improvements
-
-Add file/database-based question storage
-
-Admin panel for managing questions
-
-GUI version using Qt or C# Windows Forms
-
-User authentication system
-
-Result history tracking
-
-Difficulty levels
-
-Negative marking system
-
-👨‍💻 Authors
-
-Muhammad Shoaib Shakeel
-
-📚 Learning Outcomes
-
-This project helped strengthen concepts in:
-
-Data Structures & Algorithms
-
-Multithreading in C++
-
-Console application development
-
-Problem-solving & logic building
-
-Software design and user interaction
+</div>
